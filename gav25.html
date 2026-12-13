@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Smart Gav App - Shetkari Khush</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:'Segoe UI',Arial;background:#FFF8E1;color:#111;padding-bottom:95px}
+.app-top{background:#1B5E20;color:white;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.app-top b{font-size:22px}.app-top b span{color:#FFD600}
+.app-top .icons{font-size:22px;display:flex;gap:10px}
+.app-top .icons span{background:#2E7D32;padding:7px 10px;border-radius:50%;cursor:pointer}
+.hero-app{background:linear-gradient(135deg,#1B5E20,#2E7D32,#FF8F00,#FF0080);padding:24px 16px 28px;color:white;border-radius:0 0 30px 30px;text-align:center}
+.hero-app h1{font-size:32px;line-height:1.1;text-shadow:2px 2px 0 #000}
+.hero-app p{margin-top:6px;font-size:14px}
+.hero-btns{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.hero-btns button{border:none;padding:11px 18px;border-radius:25px;font-weight:900;font-size:14px;cursor:pointer}
+.yellow{background:#FFD600}.pink{background:#FF0080;color:white}.white{background:white}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin:14px 12px}
+.stat{background:white;border-radius:16px;padding:10px;text-align:center;box-shadow:0 3px 10px rgba(0,0,0,.12);border-top:4px solid #2E7D32}
+.stat b{font-size:17px;display:block}.stat span{font-size:10px;color:#666}
+.story-bar{display:flex;gap:12px;overflow-x:auto;padding:10px 14px}
+.story{text-align:center;min-width:68px;cursor:pointer}
+.story img{width:62px;height:62px;border-radius:50%;border:3px solid #FF0080;object-fit:cover;padding:2px;background:white}
+.story p{font-size:11px;font-weight:700;margin-top:3px}
+.story.live img{border-color:#00E676}
+.section{margin:14px}
+.trend{background:linear-gradient(90deg,#FF1744,#FF9100);color:white;padding:12px;border-radius:14px;font-weight:900;font-size:14px;text-align:center}
+.ai-box{background:linear-gradient(135deg,#000,#4A148C);color:white;padding:20px;border-radius:22px;margin:14px;text-align:center;border:3px solid #FFD600;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.ai-box h2{color:#FFD600;font-size:22px}
+.ai-chat{background:white;color:#000;border-radius:14px;padding:12px;margin-top:12px;text-align:left;min-height:70px;font-size:14px;line-height:1.5}
+.ai-box input{width:100%;padding:13px;border-radius:12px;border:none;margin-top:10px;font-size:14px}
+.ai-box button{background:#FFD600;border:none;padding:12px;border-radius:12px;font-weight:900;width:100%;margin-top:8px;cursor:pointer}
+/* SHETI MEGA */
+.sheti-mega{background:linear-gradient(180deg,#E8F5E9,#FFFDE7);padding:18px;border-radius:24px;margin:14px;border:3px solid #2E7D32;box-shadow:0 6px 18px rgba(0,0,0,.15)}
+.sheti-mega h2{color:#1B5E20;text-align:center;font-size:23px}
+.sheti-mega .sub{text-align:center;font-size:13px;color:#555;margin:4px 0 12px}
+.s-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.s-card{background:white;padding:14px;border-radius:18px;box-shadow:0 3px 10px rgba(0,0,0,.12);border-top:5px solid #2E7D32}
+.s-card .big{font-size:34px;text-align:center}
+.s-card h3{font-size:15px;text-align:center;margin:5px 0}
+.s-card p{font-size:12px;color:#555;text-align:center;line-height:1.4}
+.s-card button{background:#2E7D32;color:white;border:none;padding:9px;border-radius:10px;width:100%;font-weight:900;margin-top:6px;cursor:pointer;font-size:13px}
+.s-card input,.s-card select{width:100%;padding:9px;border:2px solid #000;border-radius:9px;margin:4px 0;font-size:13px}
+.voice-pink{background:#FF0080!important}
+.card-app{background:white;border-radius:20px;overflow:hidden;margin-bottom:14px;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.card-app img{width:100%;height:230px;object-fit:cover;cursor:pointer}
+.card-pad{padding:14px}
+.badge{display:inline-block;padding:5px 10px;border-radius:20px;font-size:11px;font-weight:900;color:white;margin-bottom:6px}
+.red{background:#FF1744}.orange{background:#FF9100}.green{background:#00C853}
+.actions{display:flex;gap:8px;margin-top:10px}
+.actions button{flex:1;padding:10px;border:none;border-radius:12px;font-weight:900;font-size:13px;cursor:pointer}
+.like{background:#FFE0E0}.cmt{background:#E3F2FD}.share{background:#E8F5E9}.voice{background:#FF0080;color:white;width:100%;margin-top:8px;padding:11px;border:none;border-radius:12px;font-weight:900;cursor:pointer}
+.comment-box{display:none;margin-top:10px}.comment-box input{width:100%;padding:10px;border:2px solid #000;border-radius:10px}
+.reels-app{background:#000;color:white;padding:18px;border-radius:22px;margin:14px}
+.reels-app h2{color:#FFD600}
+.reel-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.reel{position:relative;border-radius:16px;overflow:hidden;border:2px solid #FFD600;cursor:pointer}
+.reel img{width:100%;height:200px;object-fit:cover}
+.reel span{position:absolute;bottom:8px;left:8px;font-size:11px;font-weight:900;background:rgba(0,0,0,.6);padding:5px 8px;border-radius:8px}
+.play{position:absolute;top:42%;left:50%;transform:translate(-50%,-50%);font-size:36px}
+.game-app{background:linear-gradient(135deg,#000,#7C4DFF);color:white;padding:20px;border-radius:22px;margin:14px;text-align:center;border:3px solid #FFD600}
+.game-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.g-card{background:white;color:#000;padding:14px;border-radius:14px;cursor:pointer;font-weight:700;font-size:13px}
+.g-card .emoji{font-size:30px;display:block}
+.g-card.solved{background:#00E676;color:white}
+.form-app{background:#FFF176;padding:18px;border-radius:22px;margin:14px;border:3px dashed #FF0080}
+.form-app input,.form-app select{width:100%;padding:13px;margin:6px 0;border:2px solid #000;border-radius:12px}
+.form-app button{width:100%;padding:14px;background:#FF0080;color:white;border:none;border-radius:12px;font-weight:900;margin-top:8px;cursor:pointer}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:10px 0 14px;box-shadow:0 -4px 15px rgba(0,0,0,.2);z-index:200;border-radius:20px 20px 0 0}
+.bottom-nav div{text-align:center;font-size:11px;font-weight:900;cursor:pointer;color:#666}
+.bottom-nav div.active{color:#FF0080}
+.bottom-nav .ic{font-size:26px;display:block}
+.center-btn{background:#FF0080;color:white!important;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;margin-top:-28px;box-shadow:0 5px 15px #FF0080}
+.float-voice{position:fixed;bottom:95px;right:14px;z-index:201;background:#000;color:white;border:3px solid #FFD600;padding:13px;border-radius:50%;font-size:22px;cursor:pointer}
+.heart{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-size:90px;z-index:999;pointer-events:none;display:none}
+.viewer{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.95);z-index:1000;display:none;flex-direction:column;justify-content:center;align-items:center;padding:16px}
+.viewer img{max-width:100%;max-height:68vh;border-radius:16px;border:3px solid #FFD600;object-fit:contain}
+.viewer h3{color:white;margin:14px 0 6px;text-align:center;font-size:20px}
+.viewer p{color:#FFD600;font-weight:700;text-align:center}
+.viewer button{margin-top:12px;padding:12px 22px;border:none;border-radius:12px;font-weight:900;cursor:pointer}
+.close-btn{position:absolute;top:14px;right:16px;background:white;color:#000;font-size:20px;width:40px;height:40px;border-radius:50%;border:none;cursor:pointer;font-weight:900}
+.progress{width:100%;height:5px;background:#333;border-radius:10px;overflow:hidden;margin-bottom:12px}
+.progress div{height:100%;width:0%;background:#FFD600}
+.sos{background:#FF1744;color:white;border:none;padding:12px;border-radius:14px;width:100%;font-weight:900;font-size:16px;margin-top:10px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div class="viewer" id="viewer">
+<button class="close-btn" onclick="closeViewer()">✖</button>
+<div class="progress"><div id="prog"></div></div>
+<img id="viewerImg" src="">
+<h3 id="viewerTitle">Story</h3>
+<p id="viewerDesc"></p>
+<div style="display:flex;gap:10px;width:100%;max-width:400px">
+<button style="background:#FFD600;flex:1" onclick="likeViewer()">❤️ लाईक करा</button>
+<button style="background:#FF0080;color:white;flex:1" onclick="bol(document.getElementById('viewerDesc').innerText)">🔊 ऐका</button>
+</div>
+<button style="background:white;width:100%;max-width:400px" onclick="closeViewer()">⬅️ मागे जा</button>
+</div>
+
+<div class="app-top"><b>▶ Smart<span>Gav</span> 🌾</b><div class="icons"><span onclick="bol('नोटिफिकेशन आले आहेत')">🔔</span><span onclick="bol('तुमची प्रोफाइल')">👤</span></div></div>
+
+<div class="hero-app">
+<h1>🌾 स्मार्ट गाव<br>लोकांची समस्या</h1>
+<p>बाभुर्डी घुमट • लोक बोलताय, गाव बदलतंय! ❤️ १२.५ के फॉलोअर्स</p>
+<div class="hero-btns">
+<button class="yellow" onclick="bol('नमस्कार! स्मार्ट गाव मध्ये तुमचे स्वागत आहे! बाभुर्डी घुमट, लोक बोलताय, गाव बदलतंय!')">🔊 हे ऐका!</button>
+<button class="pink" onclick="followHero(this)">⭐ फॉलो करा</button>
+<button class="white" onclick="alert('अ‍ॅप इंस्टॉल करायचे आहे? क्रोम मध्ये तीन ठिपके > होम स्क्रीनवर जोडा दाबा!')">📲 अ‍ॅप इंस्टॉल</button>
+</div>
+</div>
+
+<div class="stats">
+<div class="stat"><b>१.२ के</b><span>🔥 व्हायरल समस्या</span></div>
+<div class="stat"><b>₹ ४५</b><span>🧅 कांदा भाव</span></div>
+<div class="stat"><b>३२°</b><span>☀️ आज हवामान</span></div>
+<div class="stat"><b>९८%</b><span>✅ गाव खूश</span></div>
+</div>
+
+<div class="story-bar">
+<div class="story live" onclick="openStory('pani.jpg','🔴 सरपंच लाईव्ह','सरपंच बोलताय - गाव स्वच्छ ठेवा, पाणी वाचवा!')"><img src="pani.jpg"><p>🔴 सरपंच</p></div>
+<div class="story" onclick="openStory('pani.jpg','💧 पाण्याची समस्या','तीन दिवसांपासून पाणी आले नाही! वॉर्ड नंबर दोन')"><img src="pani.jpg"><p>💧 पाणी</p></div>
+<div class="story" onclick="openStory('rasta.jpg','🛣️ रस्त्यात खड्डा','शाळेजवळ मोठा खड्डा आहे, मुले पडतात!')"><img src="rasta.jpg"><p>🛣️ रस्ता</p></div>
+<div class="story" onclick="openStory('light.jpg','💡 लाईट बंद','मंदिर रोडवर रात्री अंधार असतो!')"><img src="light.jpg"><p>💡 लाईट</p></div>
+<div class="story" onclick="openStory('pani.jpg','🌾 शेती स्टोरी','शेतकरी खूश आहे, कांद्याला चांगला भाव आहे!')"><img src="pani.jpg"><p>🌾 शेती</p></div>
+<div class="story" onclick="document.getElementById('form').scrollIntoView()"><img src="https://via.placeholder.com/100"><p>➕ तुमची</p></div>
+</div>
+
+<div class="ai-box">
+<h2>🤖 ए आय शेतकरी मित्र - तुझा दोस्त!</h2>
+<p>बोलून विचार! ए आय मराठी मध्ये उत्तर देणार!</p>
+<div class="ai-chat" id="aiChat">🤖 नमस्कार! मी तुझा ए आय मित्र! मला विचार - "कांदा पिवळा का झाला?" / "उद्या पाऊस आहे का?" / "खत किती टाकू?"</div>
+<input id="aiInput" placeholder="उदा: माझा कांदा पिवळा झाला, काय करू?">
+<button onclick="askAI()">🤖 ए आय ला विचार</button>
+<button onclick="voiceAI()" style="background:#FF0080;color:white">🎤 बोलून विचार</button>
+</div>
+
+<div class="section"><div class="trend">🔥 ट्रेंडिंग: पाण्याची समस्या - १.२ के लोकांनी बघितली! व्हायरल!</div></div>
+
+<!-- 🌾 MEGA SHETI - 14 SOLUTIONS! -->
+<div class="sheti-mega" id="sheti">
+<h2>🌾 स्मार्ट शेती - शेतकरी खूश! 🌾</h2>
+<p class="sub">शेतीच्या सगळ्या गोष्टींवर उपाय! ⭐ ४.९ रेटिंग • १० हजार शेतकरी वापरतात!</p>
+<div class="s-grid">
+
+<div class="s-card"><div class="big">🌦️</div><h3>१. हवामान - ७ दिवस</h3><p id="havaman">आज: ३२° ऊन<br>उद्या: पाऊस!</p><button onclick="havaman()">बघा</button><button class="voice-pink" onclick="bol('आज ऊन आहे, बत्तीस अंश. उद्या हलका पाऊस पडणार आहे, पीक झाका. परवा ऊन पडणार आहे, पीक वाळवायला चांगले आहे')">🔊 हवामान ऐका</button></div>
+
+<div class="s-card"><div class="big">💸</div><h3>२. लाईव्ह मंडी भाव 🔥</h3><p>🧅 कांदा ₹४५ ⬆️<br>🍅 टोमॅटो ₹१२<br>🌾 ज्वारी ₹३२<br>🌱 सोयाबीन ₹४५</p><button class="voice-pink" onclick="bol('आज कांद्याला पंचेचाळीस रुपये भाव आहे, उद्या भाव वाढणार आहे. टोमॅटोला बारा रुपये, ज्वारीला बत्तीस रुपये भाव आहे')">🔊 भाव ऐका</button></div>
+
+<div class="s-card"><div class="big">📅</div><h3>३. पीक कॅलेंडर</h3><p>कोणत्या महिन्यात काय लावायचे?</p><select id="mahina"><option>जून - सोयाबीन</option><option>ऑक्टोबर - गहू</option><option>जानेवारी - कांदा</option><option>मार्च - भाजीपाला</option></select><button onclick="calendar()">📅 कॅलेंडर बघा</button></div>
+
+<div class="s-card"><div class="big">🧪</div><h3>४. खत कॅल्क्युलेटर</h3><p>किती एकर? किती खत?</p><input id="ekar" type="number" placeholder="एकर - उदा: २"><select id="pikSel"><option>कांदा</option><option>गहू</option><option>सोयाबीन</option></select><button onclick="khatCalc()">🧪 खत हिशोब करा</button><p id="khatRes"></p></div>
+
+<div class="s-card"><div class="big">🛒</div><h3>५. थेट विक्री - दलाल नाही!</h3><input id="pikNav" placeholder="पीक: कांदा"><input id="pikBhav" type="number" placeholder="भाव ₹"><button onclick="vikriAdd()">विक्रीला ठेवा</button><p id="vikriList"></p></div>
+
+<div class="s-card"><div class="big">🧑‍🌾</div><h3>६. कृषी डॉक्टर ए आय</h3><p>पानाचा फोटो टाका, रोग + औषध मिळेल!</p><input type="file" onchange="openStory('pani.jpg','कृषी डॉक्टर','या पानाला करपा रोग आहे! कॉपर औषध मारा!')"><button onclick="doctorAI()">🩺 डॉक्टरला दाखवा</button></div>
+
+<div class="s-card"><div class="big">🐛</div><h3>७. कीड - रोग उपाय</h3><p>पांढरी माशी? अळी? तुडतुडे?</p><button onclick="kidUpay()">🐛 उपाय बघा</button><p id="kidRes"></p></div>
+
+<div class="s-card"><div class="big">💧</div><h3>८. पाणी वाचवा</h3><p>माती: ३०% कोरडी<br>आज पाणी द्या!</p><button onclick="alert('पाणी चालू झाले!')">पाणी चालू</button><button class="voice-pink" onclick="bol('माती कोरडी आहे, आज पाणी द्या, उद्या नको')">🔊 ऐका</button></div>
+
+<div class="s-card"><div class="big">🐗</div><h3>९. जनावर अलर्ट</h3><p id="janavar">शांत आहे...</p><button onclick="janavarAlert()">शेत तपासा</button><button class="voice-pink" onclick="bol('लक्ष द्या, रात्री डुक्कर आले होते, सोलर फेन्सिंग चालू ठेवा')">🔊 अलर्ट ऐका</button></div>
+
+<div class="s-card"><div class="big">🚜</div><h3>१०. ट्रॅक्टर + मजूर</h3><p>ट्रॅक्टर हवा? मजूर हवे?</p><button onclick="bookTractor()">🚜 ट्रॅक्टर बुक करा</button><button onclick="majur()" style="background:#FF8F00">👨‍🌾 मजूर बुक करा</button></div>
+
+<div class="s-card"><div class="big">🏦</div><h3>११. कर्ज + योजना</h3><p>✅ पी एम किसान ₹६०००<br>✅ पीक विमा ₹१ मध्ये<br>✅ ठिबकवर ८०% सूट</p><button onclick="bol('पी एम किसान मधून सहा हजार रुपये मिळतात, पीक विमा फक्त एक रुपयात मिळतो')">🔊 योजना ऐका</button><button onclick="alert('ग्रामपंचायतीत नाव नोंदवा!')">अर्ज करा</button></div>
+
+<div class="s-card"><div class="big">🌱</div><h3>१२. माती तपासणी</h3><p>माती कशी आहे? काळी? लाल?</p><select id="mati"><option>काळी माती</option><option>लाल माती</option><option>मुरमाड माती</option></select><button onclick="matiCheck()">🌱 माती तपासा</button><p id="matiRes"></p></div>
+
+<div class="s-card"><div class="big">👩‍🌾</div><h3>१३. महिला शेतकरी</h3><p>महिलांसाठी खास योजना + बचत गट!</p><button onclick="mahila()" style="background:#FF0080">👩‍🌾 माहिती बघा</button></div>
+
+<div class="s-card"><div class="big">📚</div><h3>१४. शेतकरी शाळा</h3><p>रोज १ मिनिट शिका!</p><button onclick="shala()" style="background:#7C4DFF">📚 आजचा धडा</button><p id="shalaRes"></p></div>
+
+</div>
+<button class="sos" onclick="alert('एस ओ एस! सरपंचांना कॉल जातोय...')">🚨 एस ओ एस - सरपंचांना कॉल करा</button>
+</div>
+
+<div class="section">
+<h2>📢 गावकऱ्यांच्या समस्या 👇</h2>
+<div id="list">
+<div class="card-app"><img src="pani.jpg" onclick="openStory('pani.jpg','पाण्याची समस्या','तीन दिवसांपासून पाणी आले नाही! वॉर्ड नंबर दोन')"><div class="card-pad"><span class="badge red">🔥 व्हायरल १.२ के</span><h3>💧 पाण्याची समस्या - वॉर्ड नं. २</h3><p>👤 प्रिया • २ तास आधी • 📍 बाभुर्डी घुमट</p><p>३ दिवसांपासून पाणी आले नाही. फोटोवर क्लिक करा - मोठा दिसेल!</p><div class="actions"><button class="like" onclick="likeBtn(this)">❤️ <span>245</span></button><button class="cmt" onclick="toggleCmt(this)">💬 कमेंट</button><button class="share" onclick="shareIt('पाणी')">↗️ शेअर</button></div><button class="voice" onclick="bol('पाण्याची समस्या, वॉर्ड नंबर दोन, तीन दिवसांपासून पाणी आले नाही')">🔊 ऐका</button><div class="comment-box"><input placeholder="कमेंट लिहा..." onkeydown="if(event.key==='Enter'){addCmt(this)}"><div>💬 रमेश: हो खरंच!</div></div></div></div>
+<div class="card-app"><img src="rasta.jpg" onclick="openStory('rasta.jpg','रस्त्यात खड्डा','शाळेजवळ खड्डा आहे!')"><div class="card-pad"><span class="badge orange">🟠 काम चालू</span><h3>🛣️ रस्त्यात खड्डा - मेन रोड</h3><p>👤 राहुल • ५ तास आधी</p><p>शाळेजवळ खड्डा आहे.</p><div class="actions"><button class="like" onclick="likeBtn(this)">❤️ <span>189</span></button><button class="cmt" onclick="toggleCmt(this)">💬 कमेंट</button><button class="share" onclick="shareIt('रस्ता')">↗️ शेअर</button></div><button class="voice" onclick="bol('रस्त्यात खड्डा आहे, शाळेजवळ, काम चालू आहे')">🔊 ऐका</button><div class="comment-box"><input placeholder="कमेंट लिहा..." onkeydown="if(event.key==='Enter'){addCmt(this)}"><div></div></div></div></div>
+<div class="card-app"><img src="kachra.jpg" onclick="openStory('kachra.jpg','कचरा सुटला','कचरा उचलला गेला!')"><div class="card-pad"><span class="badge green">✅ सुटली</span><h3>🗑️ कचरा उचलला - बस स्टँड</h3><p>👤 सरपंच • २ दिवस आधी</p><p>कचरा उचलला गेला.</p><div class="actions"><button class="like" onclick="likeBtn(this)">❤️ <span>312</span></button><button class="cmt" onclick="toggleCmt(this)">💬 कमेंट</button><button class="share" onclick="shareIt('कचरा')">↗️ शेअर</button></div><button class="voice" onclick="bol('बस स्टँड वरचा कचरा उचलला गेला, समस्या सुटली')">🔊 ऐका</button><div class="comment-box"><input placeholder="कमेंट लिहा..." onkeydown="if(event.key==='Enter'){addCmt(this)}"><div>💬 गावकरी: धन्यवाद! 🙏</div></div></div></div>
+</div>
+</div>
+
+<div class="reels-app" id="reels">
+<h2>▶️ गाव रील्स - व्हायरल! 🔥</h2>
+<div class="reel-grid">
+<div class="reel" onclick="openStory('pani.jpg','पाणी रील','पाण्याची समस्या, गावात पाणी आले नाही! ५.२ के व्ह्यूज')"><img src="pani.jpg"><span class="play">▶️</span><span>💧 पाणी • ५.२ के</span></div>
+<div class="reel" onclick="openStory('rasta.jpg','रस्ता रील','रस्त्याचा खड्डा, शाळेजवळ! ३.१ के व्ह्यूज')"><img src="rasta.jpg"><span class="play">▶️</span><span>🛣️ रस्ता • ३.१ के</span></div>
+<div class="reel" onclick="openStory('pani.jpg','शेती रील','शेती, शेतकरी खूश आहे! ८.९ के व्ह्यूज')"><img src="pani.jpg"><span class="play">▶️</span><span>🌾 शेती • ८.९ के 🔥</span></div>
+<div class="reel" onclick="openStory('kachra.jpg','स्वच्छ गाव','गाव स्वच्छ झाले! २.४ के व्ह्यूज')"><img src="kachra.jpg"><span class="play">▶️</span><span>🗑️ स्वच्छ • २.४ के</span></div>
+</div>
+</div>
+
+<div class="game-app" id="game">
+<h2>🎮 स्मार्ट सरपंच गेम</h2>
+<p>तू सरपंच! सोडव!</p>
+<div style="background:white;color:#000;display:inline-block;padding:8px 18px;border-radius:12px;font-weight:900;margin-top:8px">🏆 गुण: <span id="score">0</span> | सुटले: <span id="solved">0</span>/6</div>
+<div class="game-grid">
+<div class="g-card" onclick="solveGame(this,10)"><span class="emoji">💧</span>पाणी +१०</div>
+<div class="g-card" onclick="solveGame(this,20)"><span class="emoji">🛣️</span>रस्ता +२०</div>
+<div class="g-card" onclick="solveGame(this,15)"><span class="emoji">💡</span>लाईट +१५</div>
+<div class="g-card" onclick="solveGame(this,10)"><span class="emoji">🗑️</span>कचरा +१०</div>
+<div class="g-card" onclick="solveGame(this,25)"><span class="emoji">🏥</span>डॉक्टर +२५</div>
+<div class="g-card" onclick="solveGame(this,30)"><span class="emoji">📶</span>नेटवर्क +३०</div>
+</div>
+<p id="gameMsg" style="color:#FFD600;font-weight:900;margin-top:10px"></p>
+<button onclick="location.reload()" style="background:#FFD600;padding:11px 22px;border:none;border-radius:12px;font-weight:900;margin-top:8px">🔄 परत खेळा</button>
+</div>
+
+<div class="form-app" id="form">
+<h2>➕ समस्या टाका + 📸 फोटो - व्हायरल करा! 🔥</h2>
+<input id="title" placeholder="समस्या काय आहे?">
+<select><option>💧 पाणी</option><option>🛣️ रस्ता</option><option>💡 लाईट</option><option>🗑️ कचरा</option><option>इतर</option></select>
+<input id="name" placeholder="तुमचे नाव">
+<div style="background:white;border:2px dashed #000;border-radius:14px;padding:14px;text-align:center"><label for="camInput" style="background:#7C4DFF;color:white;padding:10px 18px;border-radius:10px;font-weight:900;cursor:pointer;display:inline-block">📷 कॅमेरा उघडा</label><input type="file" id="camInput" accept="image/*" capture="camera" onchange="showPhoto(event)" style="display:none"><img id="preview" onclick="openStory(this.src,'तुमचा फोटो','तुम्ही काढलेला फोटो!')" style="width:100%;max-height:220px;border-radius:10px;margin-top:10px;display:none;cursor:pointer"><p id="photoMsg" style="color:green;font-weight:bold"></p></div>
+<button onclick="add()">🚀 पाठवा - व्हायरल करा!</button>
+<p id="msg" style="font-weight:bold;margin-top:8px"></p>
+</div>
+
+<div style="text-align:center;padding:10px;color:#888;font-size:12px">Made with ❤️ for Smart Baburdi Ghumat • शेतकरी खूश, गाव खूश!</div>
+
+<div class="bottom-nav">
+<div class="active" onclick="window.scrollTo(0,0)"> <span class="ic">🏠</span> होम </div>
+<div onclick="document.getElementById('reels').scrollIntoView()"> <span class="ic">▶️</span> रील्स </div>
+<div onclick="document.getElementById('form').scrollIntoView()"><div class="center-btn">+</div> समस्या </div>
+<div onclick="document.getElementById('sheti').scrollIntoView()"> <span class="ic">🌾</span> शेती </div>
+<div onclick="document.getElementById('game').scrollIntoView()"> <span class="ic">🎮</span> गेम </div>
+</div>
+
+<button class="float-voice" onclick="bol('नमस्कार! स्मार्ट बाभुर्डी घुमट मध्ये तुमचे स्वागत आहे! लोक बोलताय, गाव बदलतंय!')">🔊</button>
+<div id="bigHeart" class="heart">❤️</div>
+
+<script>
+let progTimer;
+function openStory(img,title,desc){let v=document.getElementById('viewer');document.getElementById('viewerImg').src=img;document.getElementById('viewerTitle').innerText=title;document.getElementById('viewerDesc').innerText=desc;v.style.display='flex';let p=document.getElementById('prog');p.style.width='0%';clearInterval(progTimer);let w=0;progTimer=setInterval(()=>{w+=2;p.style.width=w+'%';if(w>=100)clearInterval(progTimer);},100);bol(desc);}
+function closeViewer(){document.getElementById('viewer').style.display='none';clearInterval(progTimer);speechSynthesis.cancel();}
+function likeViewer(){showHeart();bol('लाईक केले, धन्यवाद!');}
+let photoURL="";
+function showPhoto(e){let f=e.target.files[0];if(f){photoURL=URL.createObjectURL(f);let p=document.getElementById('preview');p.src=photoURL;p.style.display="block";document.getElementById('photoMsg').innerText="✅ फोटो लागला! फोटोवर क्लिक करा - मोठा दिसेल!";}}
+function add(){let t=document.getElementById('title').value;let n=document.getElementById('name').value;if(t==""){alert("समस्या लिहा!");return;}let img=photoURL||"pani.jpg";document.getElementById('list').innerHTML+=`<div class="card-app"><img src="${img}" onclick="openStory(this.src,'${t}','${n} यांची समस्या')"><div class="card-pad"><span class="badge red">🆕 नवीन!</span><h3>${t}</h3><p>👤 ${n} • आत्ता</p><div class="actions"><button class="like" onclick="likeBtn(this)">❤️ <span>0</span></button><button class="cmt" onclick="toggleCmt(this)">💬 कमेंट</button><button class="share" onclick="shareIt('${t}')">↗️ शेअर</button></div><div class="comment-box"><input placeholder="कमेंट लिहा..." onkeydown="if(event.key==='Enter'){addCmt(this)}"><div></div></div></div></div>`;document.getElementById('msg').innerText="✅ समस्या नोंदवली! व्हायरल होणार! 🔥";bol('तुमची समस्या नोंदवली, आता व्हायरल होणार!');showHeart();}
+let score=0,solvedCount=0;
+function solveGame(el,pts){if(el.classList.contains('solved'))return;el.classList.add('solved');el.innerHTML="✅ सुटली!<br>+"+pts;score+=pts;solvedCount++;document.getElementById('score').innerText=score;document.getElementById('solved').innerText=solvedCount;bol('अभिनंदन! समस्या सुटली');showHeart();if(solvedCount==6){document.getElementById('gameMsg').innerText="🏆 तू बेस्ट सरपंच आहेस!";bol('तू बेस्ट सरपंच आहेस!');}}
+function havaman(){document.getElementById("havaman").innerHTML="आज: ३२° ऊन<br>उद्या: पाऊस!<br>परवा: ऊन";bol('आज ऊन आहे, बत्तीस अंश. उद्या हलका पाऊस पडणार आहे, पीक झाका. परवा ऊन पडणार आहे, पीक वाळवायला चांगले आहे');}
+function vikriAdd(){let n=document.getElementById("pikNav").value;let b=document.getElementById("pikBhav").value;if(n==""||b==""){alert("पीक आणि भाव लिहा!");return;}document.getElementById("vikriList").innerHTML+="<p>✅ "+n+" - ₹"+b+" - विक्रीला!</p>";bol(n+' विक्रीला ठेवले आहे');document.getElementById("pikNav").value="";document.getElementById("pikBhav").value="";}
+function janavarAlert(){document.getElementById("janavar").innerHTML="⚠️ रात्री डुक्कर आले!";bol('लक्ष द्या, रात्री डुक्कर आले होते, सोलर फेन्सिंग चालू ठेवा');}
+function calendar(){let m=document.getElementById('mahina').value;alert('📅 '+m+' - या महिन्यात हे पीक लावा, चांगले उत्पन्न येईल!');bol('या महिन्यात हे पीक लावा, चांगले उत्पन्न येईल');}
+function khatCalc(){let e=document.getElementById('ekar').value;let p=document.getElementById('pikSel').value;if(e==""){alert('एकर लिहा!');return;}let k=e*50;document.getElementById('khatRes').innerHTML='✅ '+e+' एकर '+p+' साठी - '+k+' किलो खत लागेल!';bol(e+' एकर '+p+' साठी '+k+' किलो खत लागेल');}
+function kidUpay(){document.getElementById('kidRes').innerHTML='✅ पांढरी माशी असेल तर निंबोळी अर्क मारा! अळी असेल तर प्रकाश सापळा लावा!';bol('पांढरी माशी असेल तर निंबोळी अर्क मारा, अळी असेल तर प्रकाश सापळा लावा');}
+function matiCheck(){let m=document.getElementById('mati').value;let t='';if(m=='काळी माती') t='काळी माती उत्तम आहे! कापूस, सोयाबीन चांगले येईल!';else if(m=='लाल माती') t='लाल मातीत भुईमूग, भाजीपाला चांगला येईल!';else t='मुरमाड मातीत पाणी कमी द्या, डाळिंब चांगले येईल!';document.getElementById('matiRes').innerHTML='✅ '+t;bol(t);}
+function mahila(){alert('👩‍🌾 महिला शेतकरी - बचत गटातून ५० हजार कर्ज, शिवणकाम + शेती - दोन्ही! ग्रामपंचायतीत नाव नोंदवा!');bol('महिला शेतकऱ्यांसाठी बचत गटातून पन्नास हजार कर्ज मिळते');}
+function shala(){let lessons=['आजचा धडा: ठिबक सिंचनाने ७० टक्के पाणी वाचते!','आजचा धडा: शेणखत टाकल्याने माती भुसभुशीत होते!','आजचा धडा: पीक फिरवून लावल्याने कीड कमी लागते!'];let l=lessons[Math.floor(Math.random()*lessons.length)];document.getElementById('shalaRes').innerHTML='📚 '+l;bol(l);}
+function likeBtn(btn){let s=btn.querySelector('span');let n=parseInt(s.innerText);if(btn.classList.contains('liked')){s.innerText=n-1;btn.classList.remove('liked');}else{s.innerText=n+1;btn.classList.add('liked');showHeart();bol('लाईक केले, धन्यवाद!');}}
+function likeDouble(img){showHeart();}
+function showHeart(){let h=document.getElementById('bigHeart');h.style.display='block';setTimeout(()=>{h.style.display='none'},600);}
+function toggleCmt(btn){let box=btn.closest('.card-pad').querySelector('.comment-box');box.style.display=box.style.display==='block'?'none':'block';}
+function addCmt(inp){let list=inp.parentElement.querySelector('div');list.innerHTML+="<br>💬 तू: "+inp.value;inp.value="";bol('कमेंट टाकली!');}
+function shareIt(txt){alert('📤 "'+txt+'" शेअर झाले!');bol('शेअर केले!');}
+function followHero(btn){if(btn.innerText.includes('फॉलो')){btn.innerText='✅ फॉलोइंग ❤️';bol('फॉलो केले, धन्यवाद!');}else{btn.innerText='⭐ फॉलो करा';}}
+function doctorAI(){alert('कृषी डॉक्टर: या पानाला करपा रोग आहे! कॉपर औषध मारा. गावातल्या कृषी सेवा केंद्रात मिळेल - १२० रुपये');bol('या पानाला करपा रोग आहे, कॉपर औषध मारा');}
+function bookTractor(){alert('ट्रॅक्टर बुक झाला! उद्या सकाळी ८ वाजता - बाभुर्डी घुमट - ८०० रुपये तास');bol('ट्रॅक्टर बुक झाला, उद्या सकाळी आठ वाजता येईल');}
+function majur(){alert('मजूर बुक झाले! उद्या ४ मजूर येतील - ३०० रुपये रोज!');bol('मजूर बुक झाले, उद्या चार मजूर येतील');}
+function askAI(){let q=document.getElementById('aiInput').value.toLowerCase();let ans="";if(q.includes('कांदा')||q.includes('kanda')){if(q.includes('पिवळ')||q.includes('pivla')) ans="🤖 कांदा पिवळा झाला म्हणजे नायट्रोजन कमी आहे! युरिया टाका, आणि पाणी कमी द्या. दोन दिवसांत फरक दिसेल!";else ans="🤖 आज कांद्याला पंचेचाळीस रुपये भाव आहे, उद्या भाव वाढणार आहे! दोन दिवस थांबा!";}else if(q.includes('पाऊस')||q.includes('paus')||q.includes('हवामान')) ans="🤖 उद्या हलका पाऊस पडणार आहे! पीक झाका, आणि उद्या पाणी देऊ नका!";else if(q.includes('खत')||q.includes('khat')) ans="🤖 एका एकर कांद्यासाठी पन्नास किलो खत लागेल! खत कॅल्क्युलेटर मध्ये बघा!";else if(q.includes('रोग')||q.includes('कीड')||q.includes('पान')) ans="🤖 पानाचा फोटो कृषी डॉक्टरला दाखवा, तो रोग सांगेल आणि औषध पण सांगेल!";else if(q.includes('पाणी')||q.includes('pani')) ans="🤖 माती तीस टक्के कोरडी आहे, आज पाणी द्या, उद्या नको! पाणी वाचवा!";else if(q.includes('कर्ज')||q.includes('योजना')) ans="🤖 पी एम किसान मधून सहा हजार रुपये मिळतात, पीक विमा फक्त एक रुपयात मिळतो!";else ans="🤖 खूप छान प्रश्न! पाणी वाचवा, पीक विमा काढा, आणि बाजार भाव रोज बघा!";document.getElementById('aiChat').innerHTML=ans;bol(ans.replace('🤖',''));document.getElementById('aiInput').value="";}
+function voiceAI(){let rec=new (window.SpeechRecognition||window.webkitSpeechRecognition)();rec.lang='mr-IN';document.getElementById('aiChat').innerText="🎤 बोला... ए आय ऐकतोय...";rec.onresult=function(e){let txt=e.results[0][0].transcript;document.getElementById('aiInput').value=txt;askAI();};rec.start();}
+// 🔊 शुद्ध मराठी आवाज - १००% मराठी!
+let marathiVoice=null;
+function loadVoice(){
+  let voices=speechSynthesis.getVoices();
+  marathiVoice = voices.find(v=>v.lang==='mr-IN')
+    || voices.find(v=>v.lang==='mr')
+    || voices.find(v=>v.name.toLowerCase().includes('marathi'))
+    || voices.find(v=>v.name.toLowerCase().includes('swara'))
+    || voices.find(v=>v.name.toLowerCase().includes('google marathi'))
+    || voices.find(v=>v.name.toLowerCase().includes('kalpana'))
+    || voices.find(v=>v.lang==='hi-IN');
+  if(marathiVoice) console.log('Marathi Voice:', marathiVoice.name);
+}
+speechSynthesis.onvoiceschanged=loadVoice;
+loadVoice();
+function bol(text){
+  speechSynthesis.cancel();
+  let msg=new SpeechSynthesisUtterance(text);
+  msg.lang='mr-IN';
+  if(marathiVoice) msg.voice=marathiVoice;
+  msg.rate=0.82;
+  msg.pitch=1;
+  msg.volume=1;
+  speechSynthesis.speak(msg);
+}
+</script>
+</body>
+</html>
